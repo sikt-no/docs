@@ -27,32 +27,32 @@ Det er to versjoner av dim_alder i datakilden: dim_alder og dim_alder_freg. Dim_
 
 ## Opprettede kalkulasjoner
 
-- **Har elekstronisk vitnemål**: IF NOT ISNULL([VGDOKNR]) THEN 'Ja' ELSE 'Nei' END
-- **NOM/UHG eller LOK**: CASE [OPPTAKSTYPEKODE]
+- **Har elekstronisk vitnemål**: ```IF NOT ISNULL([VGDOKNR]) THEN 'Ja' ELSE 'Nei' END```
+- **NOM/UHG eller LOK**: ```CASE [OPPTAKSTYPEKODE]
 WHEN "NOM" THEN "Samordna opptak"
-else "Lokalt opptak" END
-- **Opptak fra teknisk fagskole**: IF
+else "Lokalt opptak" END```
+- **Opptak fra teknisk fagskole**: ```IF
 CONTAINS("GTK,TEK,TFS", [STUDENTGRUNNLAGKODE])
 OR
 CONTAINS("GTK,TEK,TFS", [KVALGRUNNLAGKODE_GENSTUDKOMP])
 OR
 CONTAINS("GTK,TEK,TFS", [KVALGRUNNLAGKODE_TEKNISK_FAGSK])
-THEN 'True' ELSE 'False' END
-- **Vitnemål utstedt år**: YEAR([DATO_UTSTEDT])
-- **1.prioritet**: COUNTD(IF [PRIORITETSNR] = 1 THEN [PERSON_LOPENR_DV] END)
-- **Fått tilbud (NOM)**: COUNTD(IF ([TILBUDSTATKODE] = 'I' OR [TILBUDSTATKODE] = 'S'
-OR [TILBUDSTATKODE] = 'L') THEN [PERSON_LOPENR_DV] END)
-- **Kvalifisert**: COUNTD(IF [STATUS_KVALIFISERT_BEREGNET] = 'J' THEN [PERSON_LOPENR_DV] END)
-- **Kvalifiserte 1.pri**: COUNTD(IF [PRIORITETSNR] = 1 AND [STATUS_KVALIFISERT_BEREGNET] = 'J' THEN [PERSON_LOPENR_DV] END)
-- **Med studierett**: COUNTD(IF NOT ISNULL([STUDIERETTSTATKODE_HPR])  THEN [PERSON_LOPENR_DV] END)
-- **Møtt**: COUNTD(IF [MOTTSTATKODE] = 'J' THEN [PERSON_LOPENR_DV] END)
-- **Poenggrense SO i år**: Min(if [VENTELISTENR] = 0 then 0 ELSE [POENG_GRENSE_IAAR] END)
-- **Registrert**: COUNTD(IF NOT ISNULL([STUDIEPROGRAMKODE_RAPPORTERING])
+THEN 'True' ELSE 'False' END```
+- **Vitnemål utstedt år**: ```YEAR([DATO_UTSTEDT])```
+- **1.prioritet**: ```COUNTD(IF [PRIORITETSNR] = 1 THEN [PERSON_LOPENR_DV] END)```
+- **Fått tilbud (NOM)**: ```COUNTD(IF ([TILBUDSTATKODE] = 'I' OR [TILBUDSTATKODE] = 'S'
+OR [TILBUDSTATKODE] = 'L') THEN [PERSON_LOPENR_DV] END)```
+- **Kvalifisert**: ```COUNTD(IF [STATUS_KVALIFISERT_BEREGNET] = 'J' THEN [PERSON_LOPENR_DV] END)```
+- **Kvalifiserte 1.pri**: ```COUNTD(IF [PRIORITETSNR] = 1 AND [STATUS_KVALIFISERT_BEREGNET] = 'J' THEN [PERSON_LOPENR_DV] END)```
+- **Med studierett**: ```COUNTD(IF NOT ISNULL([STUDIERETTSTATKODE_HPR])  THEN [PERSON_LOPENR_DV] END)```
+- **Møtt**: ```COUNTD(IF [MOTTSTATKODE] = 'J' THEN [PERSON_LOPENR_DV] END)```
+- **Poenggrense SO i år**: ```Min(if [VENTELISTENR] = 0 then 0 ELSE [POENG_GRENSE_IAAR] END)```
+- **Registrert**: ```COUNTD(IF NOT ISNULL([STUDIEPROGRAMKODE_RAPPORTERING])
 and ([TILBUDSTATKODE] ='S' or [TILBUDSTATKODE] ='I'
-OR [TILBUDSTATKODE] = 'L') and ([SVARSTATKODE] = 'J')  THEN [PERSON_LOPENR_DV] END)
-- **Søkere**: COUNTD([PERSONLOPENR])
-- **Studieplasser**: { FIXED [OST_ID_ost] : MAX([TALL_BUDSJ_PLASSER])}
-- **Svart ja**: COUNTD(IF [SVARSTATKODE] = 'J' AND [TILBUDSTATKODE] != 'V' THEN [PERSON_LOPENR_DV] END)
+OR [TILBUDSTATKODE] = 'L') and ([SVARSTATKODE] = 'J')  THEN [PERSON_LOPENR_DV] END)```
+- **Søkere**: ```COUNTD([PERSONLOPENR])```
+- **Studieplasser**: ```{ FIXED [OST_ID_ost] : MAX([TALL_BUDSJ_PLASSER])}```
+- **Svart ja**: ```COUNTD(IF [SVARSTATKODE] = 'J' AND [TILBUDSTATKODE] != 'V' THEN [PERSON_LOPENR_DV] END)```
 
 ## Underliggende tabeller
 
