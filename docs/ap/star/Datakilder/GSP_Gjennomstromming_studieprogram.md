@@ -24,12 +24,12 @@ Det er fem versjoner av Dim_semester i datakilden: dim_semester, dim_semester_gy
 
 ## Opprettede kalkulasjoner
 
-- **Normert gruppekalender**: IF [SEMNR_KALENDER] <= [SEMESTER_NORMERT] THEN 'Normert' ELSEIF [SEMNR_KALENDER] <= [SEMESTER_NORMERT] +1 THEN 'Pluss 1 sem' ELSEIF [SEMNR_KALENDER] <= [SEMESTER_NORMERT] +2  THEN 'Pluss 2 sem' ELSE 'Pluss 3 eller mer' END
-- **Andel ERASMUS-studenter**: [Antall ERASMUS-utvekslinger]/[Antall registrerte studenter]
-- **Antall ERASMUS-utvekslinger**: COUNTD(
+- **Normert gruppekalender**: ```IF [SEMNR_KALENDER] <= [SEMESTER_NORMERT] THEN 'Normert' ELSEIF [SEMNR_KALENDER] <= [SEMESTER_NORMERT] +1 THEN 'Pluss 1 sem' ELSEIF [SEMNR_KALENDER] <= [SEMESTER_NORMERT] +2  THEN 'Pluss 2 sem' ELSE 'Pluss 3 eller mer' END```
+- **Andel ERASMUS-studenter**: ```[Antall ERASMUS-utvekslinger]/[Antall registrerte studenter]```
+- **Antall ERASMUS-utvekslinger**: ```COUNTD(
 IF ((CONTAINS([UTVUT_UTVPROGRAMKODE],'ERA') OR CONTAINS([UTVUT_UTVPROGRAMKODE],'LLP'))
-AND [UTVUT_VARIGHET_I_DAGER] >= 90) THEN [PERSONLOPENR] END)
-- **Antall registrerte studenter**: COUNTD(IF [FYLT_RKO] = 'J' THEN [PERSONLOPENR] END)
+AND [UTVUT_VARIGHET_I_DAGER] >= 90) THEN [PERSONLOPENR] END)```
+- **Antall registrerte studenter**: ```COUNTD(IF [FYLT_RKO] = 'J' THEN [PERSONLOPENR] END)```
 - **Antall_studenter**: countd([PERSONLOPENR])
 
 ## Underliggende tabeller
