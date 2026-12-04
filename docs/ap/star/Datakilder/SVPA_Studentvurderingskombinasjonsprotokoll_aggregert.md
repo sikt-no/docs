@@ -14,9 +14,9 @@ FINANSKATKODE:
 - Finansieringskategori A til F, hentet fra DBH
 - BELOP: Grunnbeløp for finansiering, hentet fra DBH
 - Finansieringsbeløp: Kalkulert felt som viser bevilgning fra KD etter følgende formel:
-  - Antall helårsekvivalenter * Egenfinansieringsandel * Beløp * 2,5, der
-    - Helårsekvivalent = SPOENG_RED_TID/60
-    - Egenfinansieringsandel = PROSENTTAL_EGENFINANS/100
+  - ```Antall helårsekvivalenter * Egenfinansieringsandel * Beløp * 2,5```, der
+    - ```Helårsekvivalent = SPOENG_RED_TID/60```
+    - ```Egenfinansieringsandel = PROSENTTAL_EGENFINANS/100```
     - Beløp: BELOP hentet fra DBH
     - Faktoren 2,5 brukes fordi BELOP utgjør 40% av totalbeløpet
 
@@ -24,8 +24,8 @@ FINANSKATKODE:
 
 ## Opprettede kalkulasjoner
 
-- **Finansieringsbeløp**: [Helårsekvivalenter] *IFNULL([BELOP],0)* 2.5
-- **Helårsekvivalenter**: (IFNULL([SPOENG_RED_TID],0)/60) * (IFNULL([PROSENTTALL_EGENFINANS],0)/100)
+- **Finansieringsbeløp**: ```[Helårsekvivalenter] *IFNULL([BELOP],0)* 2.5```
+- **Helårsekvivalenter**: ```(IFNULL([SPOENG_RED_TID],0)/60) * (IFNULL([PROSENTTALL_EGENFINANS],0)/100)```
 
 ## Underliggende tabeller
 

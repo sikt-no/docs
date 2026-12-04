@@ -20,7 +20,7 @@ Denne datakilden er en versjon av [SOA_Soknadsalternativ](../Datakilder/SOA_Sokn
 
 ## Opprettede kalkulasjoner
 
-- **Institusjons akronym**: IF [INSTITUSJONSNR_EIER] = 150 then 'NiH' ELSEIF
+- **Institusjons akronym**: ```IF [INSTITUSJONSNR_EIER] = 150 then 'NiH' ELSEIF
 [INSTITUSJONSNR_EIER] = 178 then 'NMH' ELSEIF
 [INSTITUSJONSNR_EIER] = 184 then 'UiB' ELSEIF
 [INSTITUSJONSNR_EIER] = 185 then 'UiO' ELSEIF
@@ -53,8 +53,8 @@ Denne datakilden er en versjon av [SOA_Soknadsalternativ](../Datakilder/SOA_Sokn
 [INSTITUSJONSNR_EIER]=1615 then 'HK' ELSEIF
 [INSTITUSJONSNR_EIER]=1627 then 'FORSV' ELSEIF
 [INSTITUSJONSNR_EIER]=1661 then 'KRUS' ELSE
-'ukjent' END
-- **Antall søkere**: COUNT([PERSONLOPENR])
+'ukjent' END```
+- **Antall søkere**: ```COUNT([PERSONLOPENR])```
 
 ## Underliggende tabeller
 

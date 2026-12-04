@@ -24,8 +24,6 @@ Det er også to dimensjonstabeller som ikke eksisterer i GSP-datakilden: dim_utv
 
 - [Studieprogramledere](../Rapporter/Studieprogramledere.md)
 
-## Opprettede kalkulasjoner
-
 ## Underliggende tabeller
 
 ### Faktatabeller

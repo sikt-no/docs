@@ -26,11 +26,11 @@ Det er to versjoner av Dim_sted i datakilden: dim_sted_emne og dim_sted_studiepr
 
 Under ligger en liste over kalkulasjoner som er opprettet for datakilden i Tableau.
 
-- **60-poengsenheter**: VEKTINGSTALL_REDUSERT/60
+- **60-poengsenheter**: ```VEKTINGSTALL_REDUSERT/60```
 
-- **Antall_studenter**: COUNTD(PERSONLOPENR), antall unike personløpenummer, sikrer at studenter bare telles en gang.
+- **Antall_studenter**: ```COUNTD(PERSONLOPENR)```, antall unike personløpenummer, sikrer at studenter bare telles en gang.
 
-- **BEST_SPOENG**: iif(VEKTINGSTALL_SEMESTER = 0,0,VEKTINGSTALL_REDUSERT*30/VEKTINGSTALL_SEMESTER), regner om vekttall til standard studiepoeng, dvs, 30 poeng pr semester.
+- **BEST_SPOENG**: ```iif(VEKTINGSTALL_SEMESTER = 0,0,VEKTINGSTALL_REDUSERT*30/VEKTINGSTALL_SEMESTER)```, regner om vekttall til standard studiepoeng, dvs, 30 poeng pr semester.
 
 ## Underliggende tabeller
 

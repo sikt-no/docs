@@ -31,11 +31,11 @@ Studentmobilitet defineres gjerne som at man bytter studieprogram innenfor samme
 
 ## Opprettede kalkulasjoner
 
-- **Behold studienivå**: IIF([NSDNIVAKODE_FRA] = [NSDNIVAKODE_TIL], TRUE, FALSE)
-- **Byttet fakultet**: IIF([FAKULTET_FRA] != [FAKULTET_TIL], TRUE, FALSE)
-- **Byttet studieprogram**: IIF([STUDIEPROGRAMKODE_FRA] != [STUDIEPROGRAMKODE_TIL],TRUE,FALSE)
-- **Frafalt**: IIF(ISNULL([INSTITUSJONSNR_EIER_TIL]),TRUE,FALSE)
-- **Antall studenter**: COUNTD([PERSONLOPENR])
+- **Behold studienivå**: ```IIF([NSDNIVAKODE_FRA] = [NSDNIVAKODE_TIL], TRUE, FALSE)```
+- **Byttet fakultet**: ```IIF([FAKULTET_FRA] != [FAKULTET_TIL], TRUE, FALSE)```
+- **Byttet studieprogram**: ```IIF([STUDIEPROGRAMKODE_FRA] != [STUDIEPROGRAMKODE_TIL],TRUE,FALSE)```
+- **Frafalt**: ```IIF(ISNULL([INSTITUSJONSNR_EIER_TIL]),TRUE,FALSE)```
+- **Antall studenter**: ```COUNTD([PERSONLOPENR])```
 
 ## Underliggende tabeller
 

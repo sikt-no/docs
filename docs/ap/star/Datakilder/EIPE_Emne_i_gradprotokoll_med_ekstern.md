@@ -14,15 +14,15 @@ Datakilden er bygd rundt faktatabellen FAK_EMNE_I_GRADPROT og er en utvidelse av
 
 Under ligger en liste over kalkulasjoner som er opprettet for datakilden i Tableau.
 
-- **Faknr og akronym emne**: STR([FAKNR_emne]) + " " + [FAK_AKRONYM_emne]
+- **Faknr og akronym emne**: ```STR([FAKNR_emne]) + " " + [FAK_AKRONYM_emne]```
 
-- **Faknr og akronym studieprogram**: STR([FAKNR_studieprogram]) + " " + [FAK_AKRONYM_studieprogram]
+- **Faknr og akronym studieprogram**: ```STR([FAKNR_studieprogram]) + " " + [FAK_AKRONYM_studieprogram]```
 
-- **60-poengsenheter**: VEKTINGSTALL_REDUSERT/60
+- **60-poengsenheter**: ```VEKTINGSTALL_REDUSERT/60```
 
-- **Antall_studenter**: COUNTD(PERSONLOPENR), antall unike personløpenummer, sikrer at studenter bare telles en gang.
+- **Antall_studenter**: ```COUNTD(PERSONLOPENR)```, antall unike personløpenummer, sikrer at studenter bare telles en gang.
 
-- **BEST_SPOENG**: iif(VEKTINGSTALL_SEMESTER = 0,0,VEKTINGSTALL_REDUSERT*30/VEKTINGSTALL_SEMESTER), regner om vekttall til standard studiepoeng, dvs, 30 poeng pr semester.
+- **BEST_SPOENG**: ```iif(VEKTINGSTALL_SEMESTER = 0,0,VEKTINGSTALL_REDUSERT*30/VEKTINGSTALL_SEMESTER)```, regner om vekttall til standard studiepoeng, dvs, 30 poeng pr semester.
 
 ## Underliggende tabeller
 

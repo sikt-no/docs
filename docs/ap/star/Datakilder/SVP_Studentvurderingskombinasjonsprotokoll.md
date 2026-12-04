@@ -36,26 +36,26 @@ Det er to versjoner av Dim_studieniva i datakilden: dim_studieniva_emne og dim_s
 
 ## Opprettede kalkulasjoner
 
-- **Bestått**: if [VURDRESSTATKODE] = 'B' then 'true' else 'false' end
-- **Opptak fra teknisk fagskole**: IF
+- **Bestått**: ```if [VURDRESSTATKODE] = 'B' then 'true' else 'false' end```
+- **Opptak fra teknisk fagskole**: ```IF
 CONTAINS("GTK,TEK,TFS", [STUDENTGRUNNLAGKODE])
 OR
 CONTAINS("GTK,TEK,TFS", [KVALGRUNNLAGKODE_GENSTUDKOMP])
 OR
 CONTAINS("GTK,TEK,TFS", [KVALGRUNNLAGKODE_TEKNISK_FAGSK])
-THEN 'True' ELSE 'False' END
-- **Antall kandidater**: COUNTD(str([PERSONLOPENR]) + [EMNEKODE] + str([ARSTALL]) + [TERMINKODE] + [VURDTIDKODE])
-- **Antall kandidater bestått strøket**: COUNTD(IF [VURDRESSTATKODE] = 'S' or [VURDRESSTATKODE] = 'B' THEN str([PERSONLOPENR]) + [EMNEKODE] + str([ARSTALL]) + [TERMINKODE] + [VURDTIDKODE] END)
-- **Antall kandidater strøket**: COUNTD(IF [VURDRESSTATKODE] = 'S' THEN str([PERSONLOPENR]) + [EMNEKODE] + str([ARSTALL]) + [TERMINKODE] + [VURDTIDKODE] END)
-- **Antall studenter**: COUNTD([PERSONLOPENR])
-- **Antall studenter bestått strøket**: COUNTD(IF(CONTAINS("B,S",[VURDRESSTATKODE])) THEN [PERSONLOPENR] END)
-- **Antall studenter strøket**: COUNTD(IF [VURDRESSTATKODE] = 'S' THEN [PERSONLOPENR] END)
-- **Bestått kandidater**: COUNTD(IF [VURDRESSTATKODE] = 'B'  THEN str([PERSONLOPENR]) + [EMNEKODE] + str([ARSTALL]) + [TERMINKODE] + [VURDTIDKODE] END)
-- **Møtt til eksamen**: COUNTD(IF(CONTAINS("B,S,A",[VURDRESSTATKODE])) THEN [PERSONLOPENR] END)
-- **Snittkarakter**: SUM([KARAKTERTALL_DV]*IIF([VURDRESSTATKODE] = 'B' AND NOT ISNULL([KARAKTERTALL_DV]),1,0))
-/SUM([Number of Records]*IIF([VURDRESSTATKODE] = 'B' AND NOT ISNULL([KARAKTERTALL_DV]),1,0))
-- **Strykprosent**: [Antall studenter strøket]/[Antall studenter bestått strøket]
-- **Strykprosent kandidater**: [Antall kandidater strøket]/[Antall kandidater bestått strøket]
+THEN 'True' ELSE 'False' END```
+- **Antall kandidater**: ```COUNTD(str([PERSONLOPENR]) + [EMNEKODE] + str([ARSTALL]) + [TERMINKODE] + [VURDTIDKODE])```
+- **Antall kandidater bestått strøket**: ```COUNTD(IF [VURDRESSTATKODE] = 'S' or [VURDRESSTATKODE] = 'B' THEN str([PERSONLOPENR]) + [EMNEKODE] + str([ARSTALL]) + [TERMINKODE] + [VURDTIDKODE] END)```
+- **Antall kandidater strøket**: ```COUNTD(IF [VURDRESSTATKODE] = 'S' THEN str([PERSONLOPENR]) + [EMNEKODE] + str([ARSTALL]) + [TERMINKODE] + [VURDTIDKODE] END)```
+- **Antall studenter**: ```COUNTD([PERSONLOPENR])```
+- **Antall studenter bestått strøket**: ```COUNTD(IF(CONTAINS("B,S",[VURDRESSTATKODE])) THEN [PERSONLOPENR] END)```
+- **Antall studenter strøket**: ```COUNTD(IF [VURDRESSTATKODE] = 'S' THEN [PERSONLOPENR] END)```
+- **Bestått kandidater**: ```COUNTD(IF [VURDRESSTATKODE] = 'B'  THEN str([PERSONLOPENR]) + [EMNEKODE] + str([ARSTALL]) + [TERMINKODE] + [VURDTIDKODE] END)```
+- **Møtt til eksamen**: ```COUNTD(IF(CONTAINS("B,S,A",[VURDRESSTATKODE])) THEN [PERSONLOPENR] END)```
+- **Snittkarakter**: ```SUM([KARAKTERTALL_DV]*IIF([VURDRESSTATKODE] = 'B' AND NOT ISNULL([KARAKTERTALL_DV]),1,0))
+/SUM([Number of Records]*IIF([VURDRESSTATKODE] = 'B' AND NOT ISNULL([KARAKTERTALL_DV]),1,0))```
+- **Strykprosent**: ```[Antall studenter strøket]/[Antall studenter bestått strøket]```
+- **Strykprosent kandidater**: ```[Antall kandidater strøket]/[Antall kandidater bestått strøket]```
 
 ## Underliggende tabeller
 

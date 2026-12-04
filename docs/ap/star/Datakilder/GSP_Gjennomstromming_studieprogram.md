@@ -30,7 +30,7 @@ Det er fem versjoner av Dim_semester i datakilden: dim_semester, dim_semester_gy
 IF ((CONTAINS([UTVUT_UTVPROGRAMKODE],'ERA') OR CONTAINS([UTVUT_UTVPROGRAMKODE],'LLP'))
 AND [UTVUT_VARIGHET_I_DAGER] >= 90) THEN [PERSONLOPENR] END)```
 - **Antall registrerte studenter**: ```COUNTD(IF [FYLT_RKO] = 'J' THEN [PERSONLOPENR] END)```
-- **Antall_studenter**: countd([PERSONLOPENR])
+- **Antall_studenter**: ```countd([PERSONLOPENR])```
 
 ## Underliggende tabeller
 
