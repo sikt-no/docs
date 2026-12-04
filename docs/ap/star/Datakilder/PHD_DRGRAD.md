@@ -37,36 +37,36 @@ Dim_sted er knyttet opp seks ganger i datakilden:
 ## Opprettede kalkulasjoner
 
 - **Alder pr dato**:
-IF [FODSELSAR] > 1900 THEN YEAR(TODAY()) - [FODSELSAR] END
-- **Alder ved opptak**: IF YEAR([DATO_STUDIERETT_TILDELT]) > 1990 AND [FODSELSAR] > 1900 THEN YEAR([DATO_STUDIERETT_TILDELT]) - [FODSELSAR] END
-- **Beregnet slutt passert**: IF([DATO_BEREGNET_SLUTT] < TODAY()) THEN '1 Ja'
+```IF [FODSELSAR] > 1900 THEN YEAR(TODAY()) - [FODSELSAR] END```
+- **Alder ved opptak**: ```IF YEAR([DATO_STUDIERETT_TILDELT]) > 1990 AND [FODSELSAR] > 1900 THEN YEAR([DATO_STUDIERETT_TILDELT]) - [FODSELSAR] END```
+- **Beregnet slutt passert**: ```IF([DATO_BEREGNET_SLUTT] < TODAY()) THEN '1 Ja'
 ELSEIF ([DATO_BEREGNET_SLUTT] >= TODAY()) THEN '2 Nei'
-ELSEIF (ISNULL([DATO_BEREGNET_SLUTT])) THEN '3 Beregnet slutt mangler' END
-- **Grad ved annen institusjon**: If [STATUS_GRADGIVENDE_INST1] = 'J' or
+ELSEIF (ISNULL([DATO_BEREGNET_SLUTT])) THEN '3 Beregnet slutt mangler' END```
+- **Grad ved annen institusjon**: ```If [STATUS_GRADGIVENDE_INST1] = 'J' or
 [STATUS_GRADGIVENDE_INST2] = 'J' or
 [STATUS_GRADGIVENDE_INST3] = 'J' or
-[STATUS_GRADGIVENDE_INST4] = 'J' then 'J' else 'N' END
-- **Har komite**: IF ISNULL([KJONN_LEDER])
+[STATUS_GRADGIVENDE_INST4] = 'J' then 'J' else 'N'``` END
+- **Har komite**: ```IF ISNULL([KJONN_LEDER])
 AND ISNULL([KJONN_FORSTE_OPP])
 AND ISNULL([KJONN_ANDRE_OPP])
 AND ISNULL([KJONN_TREDJE_OPP])
-THEN 'Nei' ELSE 'Ja' END
-- **Har veileder**: IF ISNULL([KJONN_VEILEDER]) THEN 'Nei' ELSE 'Ja' END
-- **Hjemland kontinent**: IF ([LANDNR_HJEMLAND])<200 THEN 'Europe'
+THEN 'Nei' ELSE 'Ja' END```
+- **Har veileder**: ```IF ISNULL([KJONN_VEILEDER]) THEN 'Nei' ELSE 'Ja' END```
+- **Hjemland kontinent**: ```IF ([LANDNR_HJEMLAND])<200 THEN 'Europe'
 ELSEIF ([LANDNR_HJEMLAND]) <400 THEN 'Africa'
 ELSEIF ([LANDNR_HJEMLAND]) <600 THEN 'Asia'
 ELSEIF ([LANDNR_HJEMLAND]) <800 THEN 'Americas'
 ELSEIF ([LANDNR_HJEMLAND]) <900 THEN 'Osceania'
-else NULL end
-- **% aktive**: [Antall studenter]/[Totalt antall studenter]
-- **% frafall hittil**: [Frafall]/[Totalt antall studenter]
-- **% kvalifikasjoner hittil**: RUNNING_SUM(SUM([ANTALL_KVALIFIKASJONER]))/[Totalt antall studenter]
-- **Antall personer**: COUNTD([PERSONLOPENR])
-- **Antall studenter**: COUNTD(IIF([STUDENTSTATKODE] !='TRUKKET',[PERSONLOPENR],NULL))
-- **Frafall**: IF([Totalt antall studenter] - ZN([Antall studenter]) - LOOKUP(ZN(RUNNING_SUM(SUM([ANTALL_KVALIFIKASJONER]))), -1)) > 0
+else NULL end```
+- **% aktive**: ```[Antall studenter]/[Totalt antall studenter]```
+- **% frafall hittil**: ```[Frafall]/[Totalt antall studenter]```
+- **% kvalifikasjoner hittil**: ```RUNNING_SUM(SUM([ANTALL_KVALIFIKASJONER]))/[Totalt antall studenter]```
+- **Antall personer**: ```COUNTD([PERSONLOPENR])```
+- **Antall studenter**: ```COUNTD(IIF([STUDENTSTATKODE] !='TRUKKET',[PERSONLOPENR],NULL))```
+- **Frafall**: ```IF([Totalt antall studenter] - ZN([Antall studenter]) - LOOKUP(ZN(RUNNING_SUM(SUM([ANTALL_KVALIFIKASJONER]))), -1)) > 0
 THEN [Totalt antall studenter] - ZN([Antall studenter]) - LOOKUP(ZN(RUNNING_SUM(SUM([ANTALL_KVALIFIKASJONER]))), -1)
-ELSE 0 END
-- **Totalt antall studenter**: TOTAL([Antall studenter])
+ELSE 0 END```
+- **Totalt antall studenter**: ```TOTAL([Antall studenter])```
 
 ## Underliggende tabeller
 

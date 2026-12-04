@@ -22,26 +22,25 @@ Denne datakilden er også utvidet til å innkludere NVB-data, hvor den tar med d
 
 ## Opprettede kalkulasjoner
 
-- **ARTERMIN_INKR_i_dag**: IF (MONTH(TODAY()) < 7) THEN YEAR(TODAY()) ELSE YEAR(TODAY()) + 0.5 END
-- **Fjern tidlig start**: [SEM_ID] >= [SEM_ID_START]
-- **Fjern_fremtidige_semestre**: IF ([ARTERMIN_INKR] <= [ARTERMIN_INKR_i_dag]) THEN 'J' ELSE 'N' END
-- **Normert gruppekalender**: IF [SEMNR_KALENDER_HPR] <= [SEMESTER_NORMERT] THEN 'Normert' ELSEIF [SEMNR_KALENDER_HPR] <= [SEMESTER_NORMERT] +1 THEN 'Pluss 1 sem' ELSEIF [SEMNR_KALENDER_HPR] <= [SEMESTER_NORMERT] +2  THEN 'Pluss 2 sem' ELSE 'Pluss 3 eller mer' END
-- **Opptak fra teknisk fagskole**: IF
+- **ARTERMIN_INKR_i_dag**: ```IF (MONTH(TODAY()) < 7) THEN YEAR(TODAY()) ELSE YEAR(TODAY()) + 0.5 END```
+- **Fjern tidlig start**: ```[SEM_ID] >= [SEM_ID_START]```
+- **Fjern_fremtidige_semestre**: ```IF ([ARTERMIN_INKR] <= [ARTERMIN_INKR_i_dag]) THEN 'J' ELSE 'N' END```
+- **Normert gruppekalender**: ```IF [SEMNR_KALENDER_HPR] <= [SEMESTER_NORMERT] THEN 'Normert' ELSEIF [SEMNR_KALENDER_HPR] <= [SEMESTER_NORMERT] +1 THEN 'Pluss 1 sem' ELSEIF [SEMNR_KALENDER_HPR] <= [SEMESTER_NORMERT] +2  THEN 'Pluss 2 sem' ELSE 'Pluss 3 eller mer' END```
+- **Opptak fra teknisk fagskole**: ```IF
 CONTAINS("GTK,TEK,TFS", [STUDENTGRUNNLAGKODE])
 OR
 CONTAINS("GTK,TEK,TFS", [KVALGRUNNLAGKODE_GENSTUDKOMP])
 OR
 CONTAINS("GTK,TEK,TFS", [KVALGRUNNLAGKODE_TEKNISK_FAGSK])
-THEN 'True' ELSE 'False' END
-- **Aktive**: countd(IIF([HOVEDPROGRAM] = 'J',[PERSONLOPENR],NULL))
-- **Aktive over år**: 0.5*countd(IIF([HOVEDPROGRAM] = 'J' AND [TERMINKODE]= 'VÅR',[PERSONLOPENR],NULL))+
-0.5*countd(IIF([HOVEDPROGRAM] = 'J' AND [TERMINKODE]= 'HØST',[PERSONLOPENR],NULL))
-- **Andel_aktive**: [Aktive]/[Antall_startende]
-- **Andel_frafall**: [Frafall]/[Antall_startende]
-- **Andel_kvalifikasjoner**: IF ISNULL(COUNTD([PERSONLOPENR])) THEN NULL ELSE RUNNING_SUM(sum([Kvalifikasjoner]))/[Antall_startende] END
-- **Antall_startende**: IF ISNULL(COUNTD([PERSONLOPENR])) THEN NULL ELSE TOTAL([Aktive]) END
-- **Frafall**: IF ISNULL(COUNTD([PERSONLOPENR])) THEN NULL ELSE [Antall_startende] - zn([Aktive]) -zn(lookup(zn(running_SUM(SUM([Kvalifikasjoner]))),-1))
-- SUM(IIF([HOVEDPROGRAM] = 'N',[Kvalifikasjoner],0)) END
+THEN 'True' ELSE 'False' END```
+- **Aktive**: ```countd(IIF([HOVEDPROGRAM] = 'J',[PERSONLOPENR],NULL))```
+- **Aktive over år**: ```0.5*countd(IIF([HOVEDPROGRAM] = 'J' AND [TERMINKODE]= 'VÅR',[PERSONLOPENR],NULL))+
+0.5*countd(IIF([HOVEDPROGRAM] = 'J' AND [TERMINKODE]= 'HØST',[PERSONLOPENR],NULL))```
+- **Andel_aktive**: ```[Aktive]/[Antall_startende]```
+- **Andel_frafall**: ```[Frafall]/[Antall_startende]```
+- **Andel_kvalifikasjoner**: ```IF ISNULL(COUNTD([PERSONLOPENR])) THEN NULL ELSE RUNNING_SUM(sum([Kvalifikasjoner]))/[Antall_startende] END```
+- **Antall_startende**: ```IF ISNULL(COUNTD([PERSONLOPENR])) THEN NULL ELSE TOTAL([Aktive]) END```
+- **Frafall**: ```IF ISNULL(COUNTD([PERSONLOPENR])) THEN NULL ELSE [Antall_startende] - zn([Aktive]) -zn(lookup(zn(running_SUM(SUM([Kvalifikasjoner]))),-1)) - SUM(IIF([HOVEDPROGRAM] = 'N',[Kvalifikasjoner],0)) END```
 
 ## Underliggende tabeller
 
