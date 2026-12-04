@@ -25,7 +25,7 @@ Det er to versjoner av Dim_sted i datakilden: Dim_sted_emne og Dim_sted_studiepr
 ## Opprettede kalkulasjoner
 
 - **Antall studenter(antall unike studenter)**:
-  - COUNTD([PERSONLOPENR])
+  - ```COUNTD([PERSONLOPENR])```
 
 ## Liste over alle dimensjoner i datakilden
 

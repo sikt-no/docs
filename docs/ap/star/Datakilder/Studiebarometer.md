@@ -18,7 +18,7 @@ Datakilden er bygd opp av to tabeller som er for studiebarometerdataen: studieba
 
 ## Opprettede kalkulasjoner
 
-- **Antall Studenter**: COUNTD([id])
+- **Antall Studenter**: ```COUNTD([id])```
 
 ## Underliggende tabeller
 

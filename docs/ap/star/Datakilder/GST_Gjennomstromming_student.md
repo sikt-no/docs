@@ -34,12 +34,12 @@ Det er to versjoner av Dim_studieretning i datakilden: dim_studieretning_hpr og 
 
 ## Opprettede kalkulasjoner
 
-- **Aktive**: countd([PERSONLOPENR])
-- **Andel_aktive**: [Aktive]/[Antall_startende]
-- **Andel_frafall**: [Frafall]/[Antall_startende]
-- **Andel_kvalifikasjoner**: RUNNING_SUM(sum([Kvalifikasjoner]))/[Antall_startende]
-- **Antall_startende**: TOTAL([Aktive])
-- **Frafall**: [Antall_startende] - zn([Aktive]) -zn(lookup(zn(running_SUM(SUM([Kvalifikasjoner]))),-1))
+- **Aktive**: ```countd([PERSONLOPENR])```
+- **Andel_aktive**: ```[Aktive]/[Antall_startende]```
+- **Andel_frafall**: ```[Frafall]/[Antall_startende]```
+- **Andel_kvalifikasjoner**: ```RUNNING_SUM(sum([Kvalifikasjoner]))/[Antall_startende]```
+- **Antall_startende**: ```TOTAL([Aktive])```
+- **Frafall**: ```[Antall_startende] - zn([Aktive]) -zn(lookup(zn(running_SUM(SUM([Kvalifikasjoner]))),-1))```
 
 ## Underliggende tabeller
 

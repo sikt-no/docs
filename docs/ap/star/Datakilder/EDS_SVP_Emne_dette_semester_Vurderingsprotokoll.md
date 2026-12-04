@@ -32,24 +32,24 @@ Det er to versjoner av Dim_studieniva i datakilden: Dim_studieniva_emne og Dim_s
 
 Under ligger en liste over kalkulasjoner som er opprettet for datakilden i Tableau.
 
-- **Alder første gangs reg**: If [ALD_FREG_ID] = NULL then [ALD_FREG_ID (FAK_STUDENTVURDKOMBPROTOKOLL)] ELSE [ALD_FREG_ID] END
-- **Alder person**: If [Årstall mellomregning] = NULL then [ALD_ID] ELSE[Årstall mellomregning] END; Årstall mellomregning: YEAR(TODAY())- [FODSELSAR]
-- **Studietype**: IF(CONTAINS([STUDIEPROGRAMKODE],'LAV')) AND NOT CONTAINS([STUDIENIVA_studieprogram], '800') AND NOT CONTAINS([STUDIENIVA_studieprogram], '850') THEN 'enkeltemne'ELSEIF (CONTAINS([STUDIEPROGRAMKODE],'REALFAG')) THEN 'enkeltemne'ELSEIF (CONTAINS([STUDIEPROGRAMKODE],'EXPH')) THEN 'enkeltemne'ELSEIF (CONTAINS([STUDIEPROGRAMKODE],'TFHØY')) THEN 'enkeltemne'ELSEIF (CONTAINS([STUDIEPROGRAMKODE],'TIKKURS')) THEN 'enkeltemne'ELSEIF (CONTAINS([STUDIEPROGRAMKODE],'MAS')) AND NOT CONTAINS([STUDIEPROGRAMKODE], 'UTV' ) AND NOT CONTAINS([STUDIENIVA_studieprogram], '580' ) AND NOT CONTAINS([STUDIENIVA_studieprogram], '850' )THEN 'enkeltemne'ELSEIF (CONTAINS([STUDIEPROGRAMKODE],'UTV')) AND NOT CONTAINS([STUDIENIVA_studieprogram], '390' ) THEN 'utveksling'ELSEIF (CONTAINS([STUDIENIVA_studieprogram],'180')) THEN 'årsenhet'ELSEIF (CONTAINS([STUDIENIVA_studieprogram],'350')) THEN 'PPU'ELSEIF (CONTAINS([STUDIENIVA_studieprogram],'390')) AND CONTAINS([FAKULTET_studieprogram], '14') THEN 'bachelor HF'ELSEIF (CONTAINS([STUDIENIVA_studieprogram],'390')) AND NOT CONTAINS([FAKULTET_studieprogram], '14') THEN 'bachelor andre fakulteter'ELSEIF (CONTAINS([STUDIENIVA_studieprogram],'580')) OR (CONTAINS([STUDIENIVA_studieprogram],'570')) OR (CONTAINS([STUDIENIVA_studieprogram],'560')) THEN 'master'ELSEIF (CONTAINS([STUDIENIVA_studieprogram],'590')) OR (CONTAINS([STUDIENIVA_studieprogram],'790')) THEN 'langgrad'ELSEIF (CONTAINS([STUDIENIVA_studieprogram],'800')) OR (CONTAINS([STUDIENIVA_studieprogram],'850')) THEN 'videreutd.'ELSEIF (CONTAINS([STUDIEPROGRAMKODE],'D-KURS')) THEN 'enkeltemne phd-nivå'ELSEIF (CONTAINS([STUDIENIVA_studieprogram],'980')) THEN 'ph.d.'ELSE 'diverse' END
-- **Bestått kandidater**: COUNTD(IF [VURDRESSTATKODE] = 'B'  THEN str([PERSONLOPENR_SVP]) + [EMNEKODE] + str([ARSTALL]) + [TERMINKODE] + [VURDTIDKODE] END)
-- **Bestått studenter**: COUNTD(IF(CONTAINS("B",[VURDRESSTATKODE])) THEN [PERSONLOPENR_SVP] END)
-- **Bestått/strøket kandidater**: COUNTD(IF [VURDRESSTATKODE] = 'S' or [VURDRESSTATKODE] = 'B' THEN str([PERSONLOPENR_SVP]) + [EMNEKODE] + str([ARSTALL]) + [TERMINKODE] + [VURDTIDKODE] END)
-- **Bestått/strøket studenter**: COUNTD(IF(CONTAINS("B,S",[VURDRESSTATKODE])) THEN [PERSONLOPENR_SVP] END)
-- **Eksamensklare**: COUNTD([PERSONLOPENR_SVP])
-- **Emnefrafall**: [Oppmeldte]-[Bestått studenter]
-- **Emnefrafall %**: [Emnefrafall]/[Oppmeldte]
-- **Ikke møtt**: COUNTD(IF(NOT CONTAINS("B,S,A",[VURDRESSTATKODE])) THEN [PERSONLOPENR_SVP] END)
-- **Kandidater**: COUNTD(str([PERSONLOPENR_SVP]) + [EMNEKODE] + str([ARSTALL]) + [TERMINKODE] + [VURDTIDKODE])
-- **Møtt**: COUNTD(IF(CONTAINS("B,S,A",[VURDRESSTATKODE])) THEN [PERSONLOPENR_SVP] END)
-- **Oppmeldte**: COUNTD([PERSONLOPENR])
-- **Snittkarakter**: SUM([KARAKTERTALL_DV]*IIF([VURDRESSTATKODE] = 'B' AND NOT ISNULL([KARAKTERTALL_DV]),1,0))/SUM([Number of Records]*IIF([VURDRESSTATKODE] = 'B' AND NOT ISNULL([KARAKTERTALL_DV]),1,0))
-- **Strøket kandidater**: COUNTD(IF [VURDRESSTATKODE] = 'S' THEN str([PERSONLOPENR_SVP]) + [EMNEKODE] + str([ARSTALL]) + [TERMINKODE] + [VURDTIDKODE] END)
-- **Strøket studenter**: COUNTD(IF [VURDRESSTATKODE] = 'S' THEN [PERSONLOPENR_SVP] END)
-- **Strykprosent**: [Strøket studenter]/[Bestått/strøket studenter]
+- **Alder første gangs reg**: ```If [ALD_FREG_ID] = NULL then [ALD_FREG_ID (FAK_STUDENTVURDKOMBPROTOKOLL)] ELSE [ALD_FREG_ID] END```
+- **Alder person**: ```If [Årstall mellomregning] = NULL then [ALD_ID] ELSE[Årstall mellomregning] END```
+- **Studietype**: ```IF(CONTAINS([STUDIEPROGRAMKODE],'LAV')) AND NOT CONTAINS([STUDIENIVA_studieprogram], '800') AND NOT CONTAINS([STUDIENIVA_studieprogram], '850') THEN 'enkeltemne'ELSEIF (CONTAINS([STUDIEPROGRAMKODE],'REALFAG')) THEN 'enkeltemne'ELSEIF (CONTAINS([STUDIEPROGRAMKODE],'EXPH')) THEN 'enkeltemne'ELSEIF (CONTAINS([STUDIEPROGRAMKODE],'TFHØY')) THEN 'enkeltemne'ELSEIF (CONTAINS([STUDIEPROGRAMKODE],'TIKKURS')) THEN 'enkeltemne'ELSEIF (CONTAINS([STUDIEPROGRAMKODE],'MAS')) AND NOT CONTAINS([STUDIEPROGRAMKODE], 'UTV' ) AND NOT CONTAINS([STUDIENIVA_studieprogram], '580' ) AND NOT CONTAINS([STUDIENIVA_studieprogram], '850' )THEN 'enkeltemne'ELSEIF (CONTAINS([STUDIEPROGRAMKODE],'UTV')) AND NOT CONTAINS([STUDIENIVA_studieprogram], '390' ) THEN 'utveksling'ELSEIF (CONTAINS([STUDIENIVA_studieprogram],'180')) THEN 'årsenhet'ELSEIF (CONTAINS([STUDIENIVA_studieprogram],'350')) THEN 'PPU'ELSEIF (CONTAINS([STUDIENIVA_studieprogram],'390')) AND CONTAINS([FAKULTET_studieprogram], '14') THEN 'bachelor HF'ELSEIF (CONTAINS([STUDIENIVA_studieprogram],'390')) AND NOT CONTAINS([FAKULTET_studieprogram], '14') THEN 'bachelor andre fakulteter'ELSEIF (CONTAINS([STUDIENIVA_studieprogram],'580')) OR (CONTAINS([STUDIENIVA_studieprogram],'570')) OR (CONTAINS([STUDIENIVA_studieprogram],'560')) THEN 'master'ELSEIF (CONTAINS([STUDIENIVA_studieprogram],'590')) OR (CONTAINS([STUDIENIVA_studieprogram],'790')) THEN 'langgrad'ELSEIF (CONTAINS([STUDIENIVA_studieprogram],'800')) OR (CONTAINS([STUDIENIVA_studieprogram],'850')) THEN 'videreutd.'ELSEIF (CONTAINS([STUDIEPROGRAMKODE],'D-KURS')) THEN 'enkeltemne phd-nivå'ELSEIF (CONTAINS([STUDIENIVA_studieprogram],'980')) THEN 'ph.d.'ELSE 'diverse' END```
+- **Bestått kandidater**: ```COUNTD(IF [VURDRESSTATKODE] = 'B'  THEN str([PERSONLOPENR_SVP]) + [EMNEKODE] + str([ARSTALL]) + [TERMINKODE] + [VURDTIDKODE] END)```
+- **Bestått studenter**: ```COUNTD(IF(CONTAINS("B",[VURDRESSTATKODE])) THEN [PERSONLOPENR_SVP] END)```
+- **Bestått/strøket kandidater**: ```COUNTD(IF [VURDRESSTATKODE] = 'S' or [VURDRESSTATKODE] = 'B' THEN str([PERSONLOPENR_SVP]) + [EMNEKODE] + str([ARSTALL]) + [TERMINKODE] + [VURDTIDKODE] END)```
+- **Bestått/strøket studenter**: ```COUNTD(IF(CONTAINS("B,S",[VURDRESSTATKODE])) THEN [PERSONLOPENR_SVP] END)```
+- **Eksamensklare**: ```COUNTD([PERSONLOPENR_SVP])```
+- **Emnefrafall**: ```[Oppmeldte]-[Bestått studenter]```
+- **Emnefrafall %**: ```[Emnefrafall]/[Oppmeldte]```
+- **Ikke møtt**: ```COUNTD(IF(NOT CONTAINS("B,S,A",[VURDRESSTATKODE])) THEN [PERSONLOPENR_SVP] END)```
+- **Kandidater**: ```COUNTD(str([PERSONLOPENR_SVP]) + [EMNEKODE] + str([ARSTALL]) + [TERMINKODE] + [VURDTIDKODE])
+- **Møtt**: COUNTD(IF(CONTAINS("B,S,A",[VURDRESSTATKODE])) THEN [PERSONLOPENR_SVP] END)```
+- **Oppmeldte**: ```COUNTD([PERSONLOPENR])```
+- **Snittkarakter**: ```SUM([KARAKTERTALL_DV]*IIF([VURDRESSTATKODE] = 'B' AND NOT ISNULL([KARAKTERTALL_DV]),1,0))/SUM([Number of Records]*IIF([VURDRESSTATKODE] = 'B' AND NOT ISNULL([KARAKTERTALL_DV]),1,0))```
+- **Strøket kandidater**: ```COUNTD(IF [VURDRESSTATKODE] = 'S' THEN str([PERSONLOPENR_SVP]) + [EMNEKODE] + str([ARSTALL]) + [TERMINKODE] + [VURDTIDKODE] END)```
+- **Strøket studenter**: ```COUNTD(IF [VURDRESSTATKODE] = 'S' THEN [PERSONLOPENR_SVP] END)```
+- **Strykprosent**: ```[Strøket studenter]/[Bestått/strøket studenter]```
 
 ## Underliggende tabeller
 
