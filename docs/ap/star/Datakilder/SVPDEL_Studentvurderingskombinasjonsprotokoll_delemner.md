@@ -1,4 +1,4 @@
-# SVP_Studentvurderingskombinasjonsprotokoll
+# SVPDEL_Studentvurderingskombinasjonsprotokoll_delemner
 
 Dette dokumentet beskriver innholdet i Tableau-datakilden SVPDEL_Studentvurderingskombinasjonsprotokoll_delemner.
 
