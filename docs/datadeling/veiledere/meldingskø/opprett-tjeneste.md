@@ -17,7 +17,8 @@ hente eller sende meldinger:
    dette hjelper andre å finne din tjeneste.
    ![Skjermskudd av opprettingsvinduet i selvbetjeningsportalen](/datadeling/img/brom-create-application.png)
    Navnet får en prefiks basert på formålet. Dette gjør det enklere å skille
-   mellom test-, utviklings- og produksjonsmiljø.
+   mellom test-, utviklings- og produksjonsmiljø. Miljøet kan ikke endres
+   senere, så se [forskjellen på miljøene](#miljøer) før du velger.
 
 4. Hvis din tjeneste produserer notifikasjoner, velger du "Registrer notifikasjonskilde":  
    ![Skjermskudd av hovedsiden til en applikasjon i selvbetjeningsportalen](/datadeling/img/brom-register-notification-source.png)
@@ -46,3 +47,19 @@ Selvbetjeningsportalen gir deg en del forklaringer, og til og med eksempel-kode
 for både uthenting og publisering av meldinger. Du kan også se [RabbitMQ sin
 egen dokumentasjon](https://www.rabbitmq.com/documentation.html) for mer
 tekniske detaljer rundt meldingsutveksling.
+
+## Miljøer
+
+Formålet du velger i steg 3 bestemmer hvilket miljø applikasjonen hører til:
+
+| Formål                     | Prefiks                  | Levetid på meldinger i kø |
+| -------------------------- | ------------------------ | ------------------------- |
+| Privat testing/utvikling   | `personal-<brukernavn>-` | 14 dager                  |
+| Test-miljø                 | `system-test-`           | 14 dager                  |
+| Staging-miljø              | `system-staging-`        | 14 dager                  |
+| Produksjons-miljø          | `system-production-`     | Ingen grense satt         |
+
+Meldinger som ikke er hentet innen levetiden, blir slettet.
+
+Du kan ikke bytte miljø på en applikasjon. Da må du opprette en ny applikasjon
+i riktig miljø, og sette opp abonnementer og tilkoblingsdetaljer på nytt.

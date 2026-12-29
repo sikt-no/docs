@@ -18,10 +18,7 @@ For de utålmodige:
 
 Anbefalt meldingsprotokoll: [AMQP 0.9.1](http://www.amqp.org/specification/0-9-1/amqp-org-download) på port 5671 (TLS).
 
-Se [kode-eksempler](/docs/datadeling/kode/):
-
-- Hvordan sende notifikasjoner (datatilbyder): [publisering_simpel.py](/datadeling/publisering_simpel.py)
-- Hvordan motta notifikasjoner (konsument): [konsument_simpel.py](/datadeling/konsument_simpel.py)
+Se [kode-eksempler](/docs/datadeling/kode/).
 
 ## Hva er RabbitMQ?
 
@@ -155,6 +152,9 @@ der:
 
 Datatilbyder skal vanligvis dokumentere hvilke verdier de bruker. Dette gjør
 det enklere for konsumenter å ignorere meldinger som ikke er relevante for de.
+
+Noen kilder avviker fra denne strukturen. FS bruker for eksempel flere ledd for
+`kilde` og har ikke med `type`: `no.uio.fs.FS-prod.personer.update`.
 
 ### Om RabbitMQ
 

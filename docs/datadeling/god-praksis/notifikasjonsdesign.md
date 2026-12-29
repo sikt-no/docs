@@ -118,6 +118,10 @@ personopplysninger, og unngår at konsumentene behandler det som kildedata.
 Meldinger kan bli forsinket, for eksempel at de ligger på vent i meldingskøen
 mens konsumenten er nede, og vil fort kunne inneholde utdaterte data.
 
+Notifikasjoner som inneholder data krever tilgangsstyring på samme nivå som
+API-et. Med tynne notifikasjoner styres tilgangen til selve dataene i API
+manager.
+
 ## Fallgruver
 
 Notifikasjonene gir bare informasjon om at noe har skjedd, og ikke hva som har
