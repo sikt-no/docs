@@ -17,7 +17,8 @@ For de utålmodige:
 1. Logg på Selvbetjeningsportalen med din Feide-bruker. Se [instans-oversikten for
    lenke hos din institusjons](/docs/datadeling/teknisk-plattform/oversikt).
 2. Registrer din applikasjon. Dette gjelder både datatilbydere og konsumenter.
-3. Konsumenter må søke om tilgang til meldinger fra datatilbydere.
+3. Konsumenter må [søke om tilgang til
+   meldinger](/docs/datadeling/veiledere/meldingskø/abonner) fra datatilbydere.
 4. Hent ut tilkoblingsdetaljer for din tjeneste fra selvbetjeningsportalen, og
    sett det opp i din tjeneste.
 

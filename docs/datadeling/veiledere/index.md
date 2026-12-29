@@ -33,6 +33,9 @@ Utvalg av veiledere for IntArks meldingskø, RabbitMQ.
   Hvordan du registrerer din tjeneste i Selvbetjeningsportalen for RabbitMQ
   for meldingsutsending.
 
+- [Abonner på meldinger](/docs/datadeling/veiledere/meldingskø/abonner)
+  Hvordan du som konsument abonnerer på meldinger fra en annen tjeneste.
+
 ## Andre veiledere
 
 - [Anskaffelse av IT-tjenester](/docs/datadeling/veiledere/annet/anskaffelse)
