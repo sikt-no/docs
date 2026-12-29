@@ -28,10 +28,16 @@ fra andre. Dette må naturligvis settes opp i selvbetjeningsportalen.
 
 Anbefalt meldingsprotokoll: [AMQP 0.9.1](http://www.amqp.org/specification/0-9-1/amqp-org-download) på port 5671 (TLS).
 
-Se [kode-eksempler](/docs/datadeling/kode/):
+Selvbetjeningsportalen lager ferdig utfylte python-eksempler som du kan laste
+ned:
 
-- Hvordan sende notifikasjoner (datatilbyder): [publisering_simpel.py](/datadeling/publisering_simpel.py)
-- Hvordan motta notifikasjoner (konsument): [konsument_simpel.py](/datadeling/konsument_simpel.py)
+- Sende notifikasjoner (datatilbyder): under "Publisering" på applikasjonen din.
+- Motta notifikasjoner (konsument): under "Se tilkoblingsdetaljer" på
+  abonnementet ditt.
+
+Eksemplene inneholder passordet til applikasjonen, så ikke del dem med andre.
+
+Se også [andre kode-eksempler](/docs/datadeling/kode/).
 
 ## Hva gjør Selvbetjeningsportalen for RabbitMQ?
 
