@@ -41,7 +41,7 @@ punktene nedenfor som gjøres i Samarbeidsportalen.
 Lag en egen nøkkel for å bruke i Maskinporten:
 
 
-1. Generer en nøkkel med ssh:
+1. Generer en nøkkel med ssh. Ikke oppgi passord når du blir spurt:
 ```bash
 $ ssh-keygen -t rsa -b 4096 -m PEM -f maskinporten-rs256.key
 ```
@@ -58,7 +58,7 @@ $ openssl rsa -in maskinporten-rs256.key -pubout -outform PEM -out maskinporten-
 ```bash 
 $ git clone git@github.com:oyviaase/okta-jwks-to-pem.git
 $ cd okta-jwks-to-pem
-$ python3 pem_to_jwks.py --kid maskinporten-uio ../maskinporten.key.pub.pem
+$ python3 pem_to_jwks.py --kid maskinporten-uio ../maskinporten-rs256.key.pub.pem
 ```
 **Husk** å notere parameteret du satt som `--kid`. Du vil trenge dette når du
 setter opp Maskinporten-API-et i Gravitee senere.
