@@ -90,6 +90,14 @@ Et eksempel fra flyten over:
    returnert mobilnummeret eller flere personopplysninger.
 6. CMS sammenlikner personopplysningene, og oppdatere data som er endret.
 
+## Variant: "need to know"
+
+En variant er at konsumenten ikke lagrer en kopi av kildedataene, men henter
+dem fra tilbyderens API når de trengs. Notifikasjonen brukes da til for
+eksempel å tømme cache eller varsle sluttbruker. Dette reduserer mengden
+personopplysninger som lagres i flere systemer, men gjør konsumenten avhengig
+av at API-et er tilgjengelig.
+
 ## Når bør dette brukes?
 
 Dette mønsteret passer når du trenger å provisjonere et endesystem med
