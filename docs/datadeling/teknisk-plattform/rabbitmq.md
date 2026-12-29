@@ -153,6 +153,9 @@ der:
 Datatilbyder skal vanligvis dokumentere hvilke verdier de bruker. Dette gjør
 det enklere for konsumenter å ignorere meldinger som ikke er relevante for de.
 
+Noen kilder avviker fra denne strukturen. FS bruker for eksempel flere ledd for
+`kilde` og har ikke med `type`: `no.uio.fs.FS-prod.personer.update`.
+
 ### Om RabbitMQ
 
 IntArk bruker [RabbitMQ](https://www.rabbitmq.com/) for å håndtere
